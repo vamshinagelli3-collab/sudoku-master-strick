@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7ff">
+  <meta name="description" content="Play Sudoku in 9×9 and 16×16. Enjoy Assisted Mode, Newspaper Mode and daily challenges.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Sudoku Master strick">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Sudoku Master strick</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="icon-button" id="homeButton" aria-label="Home" title="Home">⌂</button>
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <div class="brand-name">Sudoku Master strick</div>
+          <div class="brand-subtitle">A little logic goes a long way</div>
+        </div>
+      </div>
+      <button class="icon-button" id="themeButton" aria-label="Change theme" title="Change theme">☀</button>
+    </header>
+
+    <div class="pwa-controls">
+      <button id="installAppButton" class="install-app-button hidden" type="button">⬇ Install Sudoku Master strick</button>
+      <div id="updateNotice" class="update-notice hidden" role="status" aria-live="polite">
+        <span>A new version of Sudoku Master strick is ready.</span>
+        <button id="updateAppButton" type="button">UPDATE APP</button>
+      </div>
+    </div>
+
+    <section id="homeScreen" class="screen">
+      <div class="hero">
+        <div class="eyebrow">YOUR DAILY BRAIN TRAINING</div>
+        <h1>Ready to play?</h1>
+        <p>Choose your way to enjoy Sudoku.</p>
+      </div>
+      <div class="difficulty-picker">
+        <label for="difficultySelect">CHOOSE DIFFICULTY</label>
+        <select id="difficultySelect">
+          <option value="Beginner">Beginner</option>
+          <option value="Easy">Easy</option>
+          <option value="Medium" selected>Medium</option>
+          <option value="High">High</option>
+          <option value="Difficult">Difficult</option>
+          <option value="Expert">Expert</option>
+        </select>
+        <p>Choose a board size. Each new puzzle is generated for the selected size.</p>
+        <label for="boardSizeSelect" class="board-size-label">BOARD SIZE</label>
+        <select id="boardSizeSelect">
+          <option value="9">9 × 9 Classic</option>
+          <option value="16">16 × 16 Expert Grid</option>
+        </select>
+      </div>
+
+      <section class="daily-section" aria-labelledby="dailyHeading">
+        <div class="daily-top">
+          <div>
+            <div class="eyebrow">A NEW PUZZLE EVERY DAY</div>
+            <h2 id="dailyHeading">Daily Challenge</h2>
+            <p id="dailyDateText">Today's Sudoku challenge</p>
+          </div>
+          <div class="daily-icon">☀</div>
+        </div>
+        <div class="streak-row">
+          <div class="streak-stat"><strong id="currentStreak">0</strong><span>Current streak</span></div>
+          <div class="streak-stat"><strong id="longestStreak">0</strong><span>Longest streak</span></div>
+          <div class="streak-stat"><strong id="dailyStatus">Not played</strong><span>Today's status</span></div>
+        </div>
+        <button class="primary-button daily-play-button" id="dailyChallengeButton">PLAY TODAY'S CHALLENGE</button>
+        <div class="daily-badges">
+          <div class="daily-badge" id="badge3"><span>🔥</span><strong>3 days</strong><small>3-day streak</small></div>
+          <div class="daily-badge" id="badge7"><span>🏅</span><strong>7 days</strong><small>Weekly streak</small></div>
+          <div class="daily-badge" id="badge30"><span>👑</span><strong>30 days</strong><small>Monthly streak</small></div>
+        </div>
+        <p class="daily-note" id="dailyRewardText">Complete today's challenge to keep your streak alive. One reward per calendar day.</p>
+      </section>
+
+
+      <section class="stats-section" aria-labelledby="statsHeading">
+        <div class="level-heading">
+          <div>
+            <div class="eyebrow">YOUR PROGRESS</div>
+            <h2 id="statsHeading">Statistics</h2>
+            <p>Your real results from games played on this browser.</p>
+          </div>
+          <button class="text-button stats-reset" id="resetStatsButton" type="button">Reset stats</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-tile"><strong id="statGames">0</strong><span>Games started</span></div>
+          <div class="stat-tile"><strong id="statCompleted">0</strong><span>Completed</span></div>
+          <div class="stat-tile"><strong id="statWins">0</strong><span>Wins</span></div>
+          <div class="stat-tile"><strong id="statLosses">0</strong><span>Game overs</span></div>
+          <div class="stat-tile"><strong id="statAverage">—</strong><span>Average completion time</span></div>
+          <div class="stat-tile"><strong id="statBest">—</strong><span>Overall best time</span></div>
+        </div>
+        <div class="stats-breakdown">
+          <h3>Best times by mode and difficulty</h3>
+          <div class="stats-table-wrap">
+            <table class="stats-table">
+              <thead><tr><th>Mode</th><th>Board</th><th>Difficulty</th><th>Best time</th><th>Wins</th></tr></thead>
+              <tbody id="statsBreakdown"><tr><td colspan="5">Complete a game to see your records.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <p class="daily-note">Statistics are saved only in this browser on this device. Clearing browser data or using another device will not carry them over.</p>
+      </section>
+
+      <section class="level-section" aria-labelledby="levelHeading">
+        <div class="level-heading">
+          <div>
+            <div class="eyebrow">YOUR JOURNEY</div>
+            <h2 id="levelHeading">Level map</h2>
+            <p id="levelProgressText">Complete a level to unlock the next one.</p>
+          </div>
+          <div class="level-count" id="levelCount">1 / 30</div>
+        </div>
+        <div class="level-map" id="levelMap" aria-label="Sudoku level map"></div>
+        <p class="level-help">Choose any unlocked level. Your progress is shared between Assisted Mode and Newspaper Mode for the selected difficulty.</p>
+      </section>
+      <div class="mode-grid">
+        <button class="mode-card assisted-card" id="startAssisted">
+          <span class="mode-icon">♥</span>
+          <span class="mode-title">Assisted Mode</span>
+          <span class="mode-description">Get feedback, use hints and protect your 3 lives.</span>
+          <span class="mode-action">PLAY WITH HELP <b>→</b></span>
+        </button>
+        <button class="mode-card newspaper-card" id="startNewspaper">
+          <span class="mode-icon">▤</span>
+          <span class="mode-title">Newspaper Mode</span>
+          <span class="mode-description">Play quietly. Check your board only when you submit it.</span>
+          <span class="mode-action">PLAY YOUR WAY <b>→</b></span>
+        </button>
+      </div>
+      <div class="home-note">
+        <span class="note-icon">✦</span>
+        <div><strong>Stage 8 · 9×9 and 16×16 Sudoku</strong><br><span>Play one daily puzzle, build your streak and earn milestone badges.</span></div>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen hidden">
+      <div class="game-heading">
+        <button class="back-link" id="backToHome">← Home</button>
+        <div class="mode-pill" id="modePill">ASSISTED MODE</div>
+        <div class="daily-game-tag hidden" id="dailyGameTag">✦ DAILY CHALLENGE</div>
+        <h1 id="gameTitle">Classic Sudoku</h1>
+        <p id="difficultyDescription">Fill every row, column and 3 × 3 box with numbers 1–9.</p>
+      </div>
+
+      <div class="status-row">
+        <div class="status-card lives-card" id="livesCard">
+          <span class="status-label">LIVES</span>
+          <span class="hearts" id="hearts">♥ ♥ ♥</span>
+        </div>
+        <div class="status-card timer-card">
+          <span class="status-label">TIME</span>
+          <strong id="timer">00:00</strong>
+        </div>
+        <div class="status-card mistakes-card" id="mistakesCard">
+          <span class="status-label">MISTAKES</span>
+          <strong id="mistakes">0</strong>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="sudoku-board" id="board" role="grid" aria-label="Sudoku board"></div>
+      </div>
+
+      <div class="selection-hint" id="selectionHint">Choose an empty square, then tap a number.</div>
+
+      <div class="number-pad" id="numberPad" aria-label="Number keypad">
+        <button class="number-button" data-number="1">1</button>
+        <button class="number-button" data-number="2">2</button>
+        <button class="number-button" data-number="3">3</button>
+        <button class="number-button" data-number="4">4</button>
+        <button class="number-button" data-number="5">5</button>
+        <button class="number-button" data-number="6">6</button>
+        <button class="number-button" data-number="7">7</button>
+        <button class="number-button" data-number="8">8</button>
+        <button class="number-button" data-number="9">9</button>
+        <button class="number-button extra-number hidden" data-number="10">A</button>
+        <button class="number-button extra-number hidden" data-number="11">B</button>
+        <button class="number-button extra-number hidden" data-number="12">C</button>
+        <button class="number-button extra-number hidden" data-number="13">D</button>
+        <button class="number-button extra-number hidden" data-number="14">E</button>
+        <button class="number-button extra-number hidden" data-number="15">F</button>
+        <button class="number-button extra-number hidden" data-number="16">G</button>
+      </div>
+
+      <div class="tool-row">
+        <button class="tool-button" id="notesButton"><span>✎</span> Notes <small>OFF</small></button>
+        <button class="tool-button" id="eraseButton"><span>⌫</span> Erase</button>
+        <button class="tool-button assisted-only" id="hintButton"><span>✦</span> Hint</button>
+      </div>
+      <div class="game-footer">
+        <button class="text-button" id="newGameButton">↻ Restart puzzle</button>
+        <button class="primary-button hidden" id="completeButton">COMPLETE SUDOKU</button>
+      </div>
+      <div id="message" class="message hidden" role="status"></div>
+      <div id="newspaperResult" class="result-panel hidden" role="status" aria-live="polite">
+        <div class="result-symbol" id="resultSymbol">✓</div>
+        <h2 id="resultTitle">Puzzle checked</h2>
+        <p id="resultText"></p>
+        <div id="resultDetails" class="result-details hidden"></div>
+        <button class="primary-button result-continue" id="continueEditingButton">CONTINUE PLAYING</button>
+      </div>
+    </section>
+
+    <footer class="app-footer">Made for curious minds <span>•</span> Stage 9 PWA</footer>
+  </main>
+  <script src="script.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>
